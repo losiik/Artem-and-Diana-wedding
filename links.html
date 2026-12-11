@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Персональные ссылки — Артем и Диана</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .gen { display: flex; flex-direction: column; gap: 1.75rem; padding-top: 1.75rem; }
+    .gen textarea.input { min-height: 9rem; resize: vertical; line-height: 1.6; }
+    .gen__hint { font-size: 0.8125rem; line-height: 1.6; color: var(--ink-soft); }
+    .gen__hint code { font-size: 0.75rem; background: rgba(54, 55, 58, 0.07); padding: 0.05rem 0.3rem; }
+    .gen__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .gen__count { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-muted); }
+    .gen__list { border-top: 1px solid var(--rule-soft); }
+    .gen__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.25rem 1rem;
+      align-items: center;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .gen__who { font-family: var(--serif); font-size: 1.0625rem; color: var(--ink); }
+    .gen__url {
+      grid-column: 1 / -1;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      word-break: break-all;
+    }
+    .gen__url a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .gen__row .btn { min-height: 36px; padding: 0.5rem 0.875rem; }
+    .gen__empty { padding: 1.25rem 0; font-size: 0.8125rem; color: var(--ink-muted); font-style: italic; }
+  </style>
+</head>
+
+<body>
+  <main class="desk">
+    <article class="sheet">
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="runhead">
+        <span>Служебная полоса</span>
+        <span class="runhead__mid runhead__mid--wide">Для редакции</span>
+        <span>08.02.2027</span>
+      </div>
+
+      <section class="section section--last">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Персональные</p>
+            <h1 class="display display--lg">Ссылки</h1>
+          </div>
+          <p class="section__note">Обращение из&nbsp;ссылки появится на&nbsp;второй полосе вместо «Дорогие друзья!».</p>
+        </div>
+
+        <div class="gen coupon">
+          <div class="field">
+            <label for="base" class="label">Адрес сайта</label>
+            <input id="base" class="input" type="url" spellcheck="false" />
+          </div>
+
+          <div class="field">
+            <label for="names" class="label">Обращения, по одному на строку</label>
+            <textarea id="names" class="input" spellcheck="false" placeholder="Дорогая Маша&#10;Дорогие Маша и Петя&#10;Дорогой Иван Петрович&#10;Мама и папа"></textarea>
+            <p class="gen__hint" style="margin-top: 0.625rem">
+              Пишите так, как должно выглядеть на&nbsp;странице. Восклицательный знак в&nbsp;конце добавится сам.
+              Ссылка выглядит так: <code>…/?to=Дорогая+Маша</code>
+            </p>
+          </div>
+
+          <div class="gen__bar">
+            <span class="gen__count" id="count">0 ссылок</span>
+            <button type="button" class="btn btn--outline" id="copy-all">Скопировать все</button>
+          </div>
+
+          <div class="gen__list" id="list"></div>
+        </div>
+      </section>
+
+      <footer class="sheet__foot">
+        <span>Служебная полоса</span>
+        <a class="sheet__foot-strong" href="./">К приглашению</a>
+      </footer>
+    </article>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const baseInput = document.getElementById("base");
+      const namesInput = document.getElementById("names");
+      const list = document.getElementById("list");
+      const count = document.getElementById("count");
+      const KEY = "wedding-links:v1";
+
+      const defaultBase = new URL("./", window.location.href).href;
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (saved) return saved;
+        } catch { /* ignore */ }
+        return null;
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ base: baseInput.value, names: namesInput.value }));
+        } catch { /* ignore */ }
+      }
+
+      function makeLink(base, line) {
+        const root = base.trim() || defaultBase;
+        const clean = root.split("#")[0].split("?")[0];
+        return `${clean}?to=${encodeURIComponent(line).replace(/%20/g, "+")}`;
+      }
+
+      function plural(n) {
+        const mod10 = n % 10, mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return "ссылка";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "ссылки";
+        return "ссылок";
+      }
+
+      function lines() {
+        return namesInput.value
+          .split("\n")
+          .map((s) => s.replace(/\s+/g, " ").trim())
+          .filter(Boolean)
+          .map((s) => s.slice(0, 80));
+      }
+
+      let toastTimer;
+      function toast(message) {
+        const box = document.getElementById("toast");
+        box.textContent = message;
+        box.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove("is-visible"), 1800);
+      }
+
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const t = document.createElement("textarea");
+          t.value = text;
+          t.style.position = "fixed";
+          t.style.opacity = "0";
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          t.remove();
+        }
+      }
+
+      function render() {
+        const items = lines();
+        count.textContent = `${items.length} ${plural(items.length)}`;
+        list.replaceChildren();
+
+        if (!items.length) {
+          const empty = document.createElement("p");
+          empty.className = "gen__empty";
+          empty.textContent = "Впишите обращения выше: ссылки появятся здесь.";
+          list.append(empty);
+          return;
+        }
+
+        items.forEach((who) => {
+          const url = makeLink(baseInput.value, who);
+
+          const row = document.createElement("div");
+          row.className = "gen__row";
+
+          const name = document.createElement("span");
+          name.className = "gen__who";
+          name.textContent = who;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn--outline";
+          btn.textContent = "Копировать";
+          btn.addEventListener("click", async () => {
+            await copy(url);
+            toast(`ссылка для «${who}» скопирована`);
+          });
+
+          const link = document.createElement("p");
+          link.className = "gen__url";
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = url;
+          link.append(a);
+
+          row.append(name, btn, link);
+          list.append(row);
+        });
+      }
+
+      document.getElementById("copy-all").addEventListener("click", async () => {
+        const items = lines();
+        if (!items.length) return toast("список пуст");
+        await copy(items.map((who) => `${who} — ${makeLink(baseInput.value, who)}`).join("\n"));
+        toast(`скопировано: ${items.length} ${plural(items.length)}`);
+      });
+
+      const saved = load();
+      baseInput.value = (saved && saved.base) || defaultBase;
+      namesInput.value = (saved && saved.names) || "";
+
+      [baseInput, namesInput].forEach((el) =>
+        el.addEventListener("input", () => {
+          save();
+          render();
+        })
+      );
+
+      render();
+    })();
+  </script>
+</body>
+</html>

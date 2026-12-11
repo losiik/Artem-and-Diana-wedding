@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Artem & Diana//Wedding invitation//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-20270208-artem-diana@invitation
+DTSTAMP:20261211T000000Z
+DTSTART:20270208T103000Z
+DTEND:20270208T200000Z
+SUMMARY:Свадьба Артема и Дианы
+LOCATION:Усадьба Гребнево\, Московская облас
+ ть\, городской округ Щёлково\, деревня Гр
+ ебнево\, 1
+GEO:55.949299;38.087618
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="Московская об
+ ласть, городской округ Щёлково, деревня 
+ Гребнево, 1";X-APPLE-RADIUS=150;X-TITLE="Усадьба Гребн
+ ево":geo:55.949299,38.087618
+DESCRIPTION:Сбор гостей — 13:30\nЦеремония — 15:00\n
+ Банкет — 15:30\nЗавершение вечера — 23:00\n\nД
+ ресс-код: шалфейный зелёный\, ледяной гол
+ убой\, тёмно-синий\, серебристый.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра свадьба Артема и Дианы
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# ОС
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Локальные настройки Claude Code (сервер для просмотра)
+.claude/
+
+# Python (на случай локального сервера / скриптов)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Логи и временные файлы
+*.log
+*.tmp

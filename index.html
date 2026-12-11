@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Артем и Диана — 8 февраля 2027</title>
+  <meta name="description" content="Приглашение на свадьбу Артема и Дианы. 8 февраля 2027, усадьба Гребнево." />
+  <!-- Личная страница: не показываем её в поисковиках -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Артем и Диана — 8 февраля 2027" />
+  <meta property="og:description" content="Приглашение на свадьбу. Усадьба Гребнево, сбор гостей в 13:30." />
+  <meta property="og:locale" content="ru_RU" />
+  <!-- TODO: og:image — абсолютная ссылка на фото, когда будет домен -->
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <main class="desk">
+
+    <!-- ===================================================================
+         ПОЛОСА 01 — ОБЛОЖКА
+         =================================================================== -->
+    <article class="sheet" id="cover" aria-label="Обложка">
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="runhead">
+        <span>8 февраля 2027</span>
+        <span class="runhead__mid runhead__mid--wide">Приглашение</span>
+        <span>Гребнево</span>
+      </div>
+
+      <header class="masthead">
+        <h1 class="display display--xl">Артем <span class="amp">&amp;</span> Диана</h1>
+      </header>
+
+      <section class="infostrip" aria-label="Коротко">
+        <div>
+          <span class="label">Когда</span>
+          <p class="infostrip__value">8&nbsp;февраля, 13:30</p>
+        </div>
+        <div>
+          <span class="label">Где</span>
+          <p class="infostrip__value">Усадьба Гребнево</p>
+        </div>
+        <div>
+          <span class="label">Вечер</span>
+          <p class="infostrip__value">Церемония и&nbsp;банкет</p>
+        </div>
+      </section>
+
+      <figure class="hero">
+        <div class="photo photo--hero">
+          <img
+            src="images/cover.webp"
+            alt="Артем и Диана"
+            width="1086"
+            height="1448"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <p class="hero__lead">Приглашаем вас на&nbsp;нашу свадьбу</p>
+          <p class="hero__sub">Подробности — на&nbsp;следующих полосах</p>
+        </figcaption>
+      </figure>
+
+      <footer class="sheet__foot">
+        <span>Сбор гостей 13:30</span>
+        <a class="sheet__foot-strong" href="#rsvp">Ответить до&nbsp;<span data-tbd="срок ответа на анкету">[дата]</span></a>
+      </footer>
+    </article>
+
+    <!-- ===================================================================
+         ПОЛОСА 02 — ОБРАЩЕНИЕ И ХРОНИКА ДНЯ
+         =================================================================== -->
+    <article class="sheet" id="story" aria-label="Обращение и программа дня">
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="runhead">
+        <span>Артем &amp; Диана</span>
+        <span class="runhead__mid">Полоса 02</span>
+        <span>08.02.2027</span>
+      </div>
+
+      <section class="section split rule-b">
+        <div class="col-7 lead">
+          <div>
+            <p class="kicker">Главная новость</p>
+            <h2 class="display display--lg">Мы женимся</h2>
+          </div>
+
+          <div class="lead__body">
+            <p class="lead__greeting" id="greeting">Дорогие друзья!</p>
+            <p class="lead__text">
+              Один день в&nbsp;этом году будет для нас особенным, и&nbsp;мы хотим разделить его с&nbsp;вами.
+            </p>
+            <p class="lead__text">
+              Ждём вас на&nbsp;празднике по&nbsp;случаю нашей свадьбы.
+            </p>
+          </div>
+        </div>
+
+        <figure class="col-5">
+          <div class="photo ratio-4x5" data-tbd="фото к обращению (сейчас стоковое)">
+            <img
+              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        </figure>
+      </section>
+
+      <section class="section section--last split" id="timeline" aria-labelledby="timeline-title">
+        <div class="col-4">
+          <p class="kicker">Хроника</p>
+          <h2 class="display display--md" id="timeline-title">Дня</h2>
+        </div>
+
+        <div class="col-8">
+        <ol class="chrono">
+          <li class="chrono__row">
+            <time class="chrono__time" datetime="2027-02-08T13:30">13:30</time>
+            <span class="chrono__what">Сбор гостей</span>
+          </li>
+          <li class="chrono__row">
+            <time class="chrono__time" datetime="2027-02-08T15:00">15:00</time>
+            <span class="chrono__what">Церемония</span>
+          </li>
+          <li class="chrono__row">
+            <time class="chrono__time" datetime="2027-02-08T15:30">15:30</time>
+            <span class="chrono__what">Банкет</span>
+          </li>
+          <li class="chrono__row">
+            <time class="chrono__time" datetime="2027-02-08T23:00">23:00</time>
+            <span class="chrono__what">Завершение вечера</span>
+          </li>
+        </ol>
+
+        <div class="addcal">
+          <span class="label">Добавить в календарь</span>
+          <div class="addcal__btns">
+            <a class="btn btn--outline btn--sm" data-cal="google" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Google</a>
+            <a class="btn btn--outline btn--sm" href="artem-i-diana.ics">Apple</a>
+            <a class="btn btn--outline btn--sm" data-cal="yandex" href="https://calendar.yandex.ru/" target="_blank" rel="noopener">Яндекс</a>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <footer class="sheet__foot">
+        <span>Хроника дня</span>
+        <span class="sheet__foot-strong">02</span>
+      </footer>
+    </article>
+
+    <!-- ===================================================================
+         ПОЛОСА 03 — ДРЕСС-КОД И МЕСТО
+         =================================================================== -->
+    <article class="sheet" id="style-venue" aria-label="Дресс-код и место">
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="runhead">
+        <span>Стиль и место</span>
+        <span class="runhead__mid">Полоса 03</span>
+        <span>08.02.2027</span>
+      </div>
+
+      <section class="section rule-b" id="dresscode" aria-labelledby="dresscode-title">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Стиль номера</p>
+            <h2 class="display display--lg" id="dresscode-title">Дресс-код</h2>
+          </div>
+          <p class="section__aside">Зимняя палитра</p>
+        </div>
+
+        <ul class="swatches" aria-label="Цвета дресс-кода">
+          <li class="swatch">
+            <span class="swatch__dot" style="--c: var(--sage)" aria-hidden="true"></span>
+            <span class="swatch__name">Шалфейный зелёный</span>
+          </li>
+          <li class="swatch">
+            <span class="swatch__dot" style="--c: var(--ice)" aria-hidden="true"></span>
+            <span class="swatch__name">Ледяной голубой</span>
+          </li>
+          <li class="swatch">
+            <span class="swatch__dot" style="--c: var(--navy)" aria-hidden="true"></span>
+            <span class="swatch__name">Тёмно-синий</span>
+          </li>
+          <li class="swatch">
+            <span class="swatch__dot swatch__dot--silver" aria-hidden="true"></span>
+            <span class="swatch__name">Серебристый</span>
+          </li>
+        </ul>
+
+        <p class="dresscode__note">
+          Будем рады, если вы поддержите зимнюю атмосферу нашего праздника и&nbsp;выберете что-то в&nbsp;этих оттенках.
+        </p>
+      </section>
+
+      <section class="section section--last split" id="venue" aria-labelledby="venue-title">
+        <div class="col-5 venue">
+          <div>
+            <p class="kicker">Где</p>
+            <h2 class="display display--lg" id="venue-title">Усадьба<br />Гребнево</h2>
+          </div>
+
+          <div class="venue__facts">
+            <p class="venue__strong">8&nbsp;февраля 2027, сбор гостей в&nbsp;13:30.</p>
+            <p id="venue-address">Московская область, городской округ Щёлково, деревня Гребнево,&nbsp;1</p>
+            <p class="venue__transfer rule-t">
+              <span class="label">Трансфер</span>
+              <span data-tbd="детали трансфера: откуда, во сколько туда и обратно">Детали трансфера пришлём ближе к&nbsp;дате.</span>
+            </p>
+          </div>
+
+          <div class="venue__actions">
+            <a
+              class="btn btn--outline"
+              href="https://yandex.ru/maps/?rtext=~55.949299%2C38.087618&amp;rtt=auto&amp;ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D141562594761"
+              target="_blank"
+              rel="noopener"
+            >Проложить маршрут</a>
+            <button type="button" class="btn btn--quiet" data-copy-address>Скопировать адрес</button>
+          </div>
+        </div>
+
+        <figure class="col-7">
+          <!-- Статичная карта Яндекса: без рекламы, «напечатана» на полосе -->
+          <a
+            class="photo map"
+            href="https://yandex.ru/maps/org/usadba_grebnevo/141562594761/"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="https://static-maps.yandex.ru/1.x/?ll=38.087618,55.949299&amp;z=14&amp;size=650,450&amp;l=map&amp;pt=38.087618,55.949299,pm2dgl&amp;lang=ru_RU"
+              alt="Карта: усадьба Гребнево, деревня Гребнево рядом с Фрязино. Открыть в Яндекс Картах"
+              width="650"
+              height="450"
+              loading="lazy"
+            />
+          </a>
+          <figcaption class="caption">
+            <a href="https://yandex.ru/maps/org/usadba_grebnevo/141562594761/" target="_blank" rel="noopener">Открыть в&nbsp;Яндекс Картах</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <footer class="sheet__foot">
+        <span>Стиль номера и место</span>
+        <span class="sheet__foot-strong">03</span>
+      </footer>
+    </article>
+
+    <!-- ===================================================================
+         ПОЛОСА 04 — ПОЖЕЛАНИЯ
+         =================================================================== -->
+    <article class="sheet" id="wishes" aria-label="Пожелания">
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="runhead">
+        <span>Колонка редакции</span>
+        <span class="runhead__mid">Полоса 04</span>
+        <span>08.02.2027</span>
+      </div>
+
+      <section class="section section--last" aria-labelledby="wishes-title">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Наши</p>
+            <h2 class="display display--lg" id="wishes-title">Пожелания</h2>
+          </div>
+        </div>
+
+        <div class="columns">
+          <section class="column" aria-labelledby="wish-gifts">
+            <h3 class="column__head" id="wish-gifts">Подарки</h3>
+            <p class="column__text">
+              Предлагаем вам не&nbsp;обременять себя поиском подарка, а&nbsp;предоставить это замечательное право нам,
+              внеся свой вклад в&nbsp;бюджет нашей молодой семьи.
+            </p>
+          </section>
+
+          <section class="column" aria-labelledby="wish-guests">
+            <h3 class="column__head" id="wish-guests">Гости</h3>
+            <p class="column__text">
+              Мы с&nbsp;любовью и&nbsp;вниманием составляли список приглашённых, учитывая количество мест на&nbsp;площадке.
+              Поэтому просим вас обратить внимание, что приглашение является персональным и&nbsp;распространяется
+              только на&nbsp;его получателя.
+            </p>
+          </section>
+
+          <section class="column" aria-labelledby="wish-flowers">
+            <h3 class="column__head" id="wish-flowers">Цветы</h3>
+            <p class="column__text">
+              Пусть ваши руки будут свободны для тёплых объятий! Мы просим вас воздержаться от&nbsp;цветов&nbsp;—
+              ваши улыбки и&nbsp;добрые пожелания подарят нам гораздо больше радости.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <footer class="sheet__foot">
+        <span>Пожелания</span>
+        <span class="sheet__foot-strong">04</span>
+      </footer>
+    </article>
+
+    <!-- ===================================================================
+         ПОЛОСА 05 — АНКЕТА И КОНТАКТЫ
+         =================================================================== -->
+    <article class="sheet" id="rsvp" aria-label="Анкета гостя">
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="runhead">
+        <span>Обратная связь</span>
+        <span class="runhead__mid">Полоса 05</span>
+        <span>08.02.2027</span>
+      </div>
+
+      <section class="section rule-b" aria-labelledby="rsvp-title">
+        <div class="section__head">
+          <div>
+            <p class="kicker">Письма в</p>
+            <h2 class="display display--lg" id="rsvp-title">Редакцию</h2>
+          </div>
+          <p class="section__note">
+            Пожалуйста, заполните анкету до&nbsp;<span data-tbd="срок ответа на анкету">[дата]</span>.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp coupon" novalidate>
+          <div class="field">
+            <label for="guest-name" class="label">ФИО</label>
+            <input
+              id="guest-name"
+              name="fullName"
+              type="text"
+              class="input input--big"
+              autocomplete="name"
+              maxlength="120"
+              placeholder="Фамилия Имя Отчество"
+              required
+            />
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">Сможете ли вы присутствовать?</legend>
+            <div class="choices choices--2">
+              <label class="choice">
+                <input type="radio" name="attendance" value="Буду" />
+                <span>Буду</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="attendance" value="Не смогу" />
+                <span>Не смогу</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="rsvp-details" class="rsvp__details">
+            <fieldset class="field">
+              <legend class="label">Что будете пить? <span class="label__hint">можно несколько</span></legend>
+              <div class="choices choices--4">
+                <label class="choice"><input type="checkbox" name="drinks" value="Шампанское" /><span>Шампанское</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Вино красное" /><span>Вино красное</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Вино белое" /><span>Вино белое</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Виски" /><span>Виски</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Джин" /><span>Джин</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Водка" /><span>Водка</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Ром" /><span>Ром</span></label>
+                <label class="choice"><input type="checkbox" name="drinks" value="Не пью алкоголь" data-exclusive /><span>Не пью алкоголь</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend class="label">Нужен ли трансфер до места свадьбы?</legend>
+              <div class="choices choices--2">
+                <label class="choice"><input type="radio" name="transfer" value="Нужен" /><span>Нужен</span></label>
+                <label class="choice"><input type="radio" name="transfer" value="Не нужен" /><span>Не нужен</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="guest-allergies" class="label">Аллергии и ограничения в еде</label>
+              <input
+                id="guest-allergies"
+                name="allergies"
+                type="text"
+                class="input"
+                maxlength="300"
+                placeholder="Если есть"
+              />
+            </div>
+          </div>
+
+          <p id="rsvp-error" class="form-error" role="alert" hidden></p>
+
+          <div>
+            <button type="submit" class="btn btn--solid" id="rsvp-submit">Отправить ответ</button>
+          </div>
+        </form>
+
+        <div id="rsvp-success" class="rsvp-done coupon" hidden>
+          <p class="label" id="rsvp-success-label">Ответ принят</p>
+          <p class="rsvp-done__title" id="rsvp-success-title">Спасибо!</p>
+          <p class="rsvp-done__text" id="rsvp-success-text"></p>
+          <div class="addcal addcal--center" id="rsvp-addcal">
+            <span class="label">Добавить в календарь</span>
+            <div class="addcal__btns">
+              <a class="btn btn--outline btn--sm" data-cal="google" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Google</a>
+              <a class="btn btn--outline btn--sm" href="artem-i-diana.ics">Apple</a>
+              <a class="btn btn--outline btn--sm" data-cal="yandex" href="https://calendar.yandex.ru/" target="_blank" rel="noopener">Яндекс</a>
+            </div>
+          </div>
+          <button type="button" class="link-btn" id="rsvp-edit">Изменить ответ</button>
+        </div>
+      </section>
+
+      <section class="section section--last split split--bottom" id="contacts" aria-labelledby="contacts-title">
+        <figure class="col-6">
+          <div class="photo ratio-4x3" data-tbd="финальное фото (сейчас стоковое)">
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        </figure>
+
+        <div class="col-6 contacts">
+          <h2 class="label rule-b contacts__label" id="contacts-title">Контакты</h2>
+          <p class="contacts__text">Если остались вопросы, пишите или звоните Диане.</p>
+
+          <dl class="contacts__list">
+            <div>
+              <dt>Телефон</dt>
+              <dd><a href="tel:+7XXXXXXXXXX" data-tbd="телефон Дианы">+7 [телефон]</a></dd>
+            </div>
+            <div>
+              <dt>Telegram</dt>
+              <dd><a href="https://t.me/USERNAME" target="_blank" rel="noopener" data-tbd="Telegram Дианы">@[ник]</a></dd>
+            </div>
+          </dl>
+
+          <div class="signoff rule-t">
+            <p class="kicker">Ждём вас</p>
+            <p class="display display--sm">Артем &amp; Диана</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="sheet__foot">
+        <span>Выпуск № 1</span>
+        <span class="sheet__foot-strong">05</span>
+      </footer>
+    </article>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
