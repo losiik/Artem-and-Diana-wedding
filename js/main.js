@@ -6,13 +6,21 @@
   // =======================================================================
   // НАСТРОЙКИ
   // =======================================================================
+  // Локальные настройки (аналог .env) приходят из js/config.js — его нет
+  // в git, образец лежит в js/config.example.js.
+  const LOCAL_CONFIG = window.WEDDING_CONFIG || {};
+
+  // Мок анкеты разрешён только при локальной разработке. На настоящем
+  // домене без адреса ответ потерялся бы молча, поэтому там будет ошибка.
+  const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]", ""].includes(location.hostname);
+
   const CONFIG = {
     // Адрес веб-приложения Google Apps Script, которое пишет ответы
-    // в Google Таблицу. Вид: https://script.google.com/macros/s/…/exec
-    // Как получить — docs/google-sheets.md.
-    // Пока пусто — работает мок: ответ никуда не уходит, только пишется
-    // в консоль и в localStorage этого браузера.
-    rsvpEndpoint: "",
+    // в Google Таблицу: https://script.google.com/macros/s/…/exec
+    // Задаётся в js/config.js. Как получить — docs/google-sheets.md.
+    // Если адреса нет, на localhost работает мок: ответ никуда не уходит,
+    // только пишется в консоль и в localStorage этого браузера.
+    rsvpEndpoint: LOCAL_CONFIG.rsvpEndpoint || "",
     rsvpTimeoutMs: 20000,
 
     venueAddress: "Московская область, городской округ Щёлково, деревня Гребнево, 1",
@@ -197,6 +205,9 @@
   // =======================================================================
   async function sendRsvp(payload) {
     if (!CONFIG.rsvpEndpoint) {
+      if (!IS_LOCAL) {
+        throw new Error("адрес анкеты не задан: на хостинге нет js/config.js или в нём пустой rsvpEndpoint");
+      }
       // ---- МОК -----------------------------------------------------------
       console.info("[RSVP mock] эндпоинт не настроен, ответ никуда не отправлен:", payload);
       const log = storage.get(CONFIG.mockLogKey) || [];

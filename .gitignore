@@ -1,3 +1,8 @@
+# Локальные настройки сайта (адрес анкеты) — аналог .env.
+# Образец: js/config.example.js
+js/config.js
+.env
+
 # IDE
 .idea/
 .vscode/

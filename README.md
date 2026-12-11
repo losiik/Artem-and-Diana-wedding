@@ -7,6 +7,7 @@ index.html      — приглашение (5 полос)
 links.html      — генератор персональных ссылок (служебная страница)
 css/styles.css  — стили
 js/main.js      — обращение из ссылки, анкета, календарь, копирование адреса
+js/config.js    — адрес анкеты (аналог .env, не в git; образец — js/config.example.js)
 artem-i-diana.ics — событие для Apple Календаря и других
 favicon.svg
 images/         — фото
@@ -55,9 +56,13 @@ https://ваш-домен/?to=Дорогие+Маша+и+Петя
 ## Анкета → Google Таблица
 
 Ответы уходят в Google Таблицу через веб-приложение Google Apps Script ([`google-apps-script/Code.gs`](google-apps-script/Code.gs)).
-**Как настроить — пошагово в [docs/google-sheets.md](docs/google-sheets.md).** В конце настройки адрес веб-приложения (`…/exec`) вставляется в `CONFIG.rsvpEndpoint` в `js/main.js`.
+**Как настроить — пошагово в [docs/google-sheets.md](docs/google-sheets.md).** В конце настройки адрес веб-приложения (`…/exec`) вписывается в `js/config.js`: этот файл в `.gitignore`, образец — `js/config.example.js`.
 
-Пока `rsvpEndpoint` пустой, работает **мок**: ответ никуда не уходит, только пишется в консоль браузера и в `localStorage` (ключ `wedding-rsvp:mock-log`).
+```powershell
+Copy-Item js/config.example.js js/config.js
+```
+
+Без адреса на `localhost` работает **мок**: ответ никуда не уходит, только пишется в консоль браузера и в `localStorage` (ключ `wedding-rsvp:mock-log`). На настоящем домене без адреса гость видит ошибку отправки, чтобы ответы не терялись молча.
 
 Что отправляет сайт:
 
@@ -95,3 +100,5 @@ https://ваш-домен/?to=Дорогие+Маша+и+Петя
 ## Деплой
 
 Подойдёт любой статический хостинг: загрузить содержимое папки в корень домена, кроме `README.md`, `.gitignore`, `docs/` и `google-apps-script/`: они нужны только вам.
+
+**Не забудьте `js/config.js`.** Его нет в git, поэтому при выкладке из репозитория (GitHub Pages, `git pull` на сервере) его нужно положить на сервер отдельно. Иначе анкета будет показывать гостям ошибку. Проверка: `https://ваш-домен/js/config.js` открывается и содержит адрес.
