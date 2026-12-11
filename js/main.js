@@ -396,6 +396,47 @@
   }
 
   // =======================================================================
+  // Контакты Дианы — из js/config.js (в Docker — из CONTACT_PHONE и
+  // CONTACT_TELEGRAM в .env). Незаполненный контакт на localhost остаётся
+  // заглушкой, а на настоящем домене строка скрывается.
+  // =======================================================================
+  function initContacts() {
+    const phone = String(LOCAL_CONFIG.contactPhone || "").trim();
+    const telegram = String(LOCAL_CONFIG.contactTelegram || "")
+      .trim()
+      .replace(/^https:\/\/t\.me\//, "")
+      .replace(/^@/, "");
+
+    const contacts = {
+      phone: /^\+?[\d\s()-]{6,20}$/.test(phone)
+        ? { href: "tel:" + phone.replace(/[^\d+]/g, ""), text: phone }
+        : null,
+      telegram: /^[A-Za-z0-9_]{4,32}$/.test(telegram)
+        ? { href: "https://t.me/" + telegram, text: "@" + telegram }
+        : null,
+    };
+
+    let shown = 0;
+    Object.entries(contacts).forEach(([kind, value]) => {
+      const link = $(`[data-contact="${kind}"]`);
+      if (!link) return;
+      if (value) {
+        link.href = value.href;
+        link.textContent = value.text;
+        link.removeAttribute("data-tbd");
+        shown++;
+      } else if (!IS_LOCAL) {
+        link.closest("dl > div").hidden = true;
+      }
+    });
+
+    // На домене без единого контакта прячем и фразу «пишите или звоните Диане»
+    if (!shown && !IS_LOCAL) {
+      $$(".contacts__text, .contacts__list").forEach((el) => (el.hidden = true));
+    }
+  }
+
+  // =======================================================================
   // Напоминание для разработки: какие данные ещё не заполнены
   // =======================================================================
   function reportPlaceholders() {
@@ -412,5 +453,6 @@
   initVenue();
   initCalendar();
   initRsvp(invitee);
+  initContacts();
   reportPlaceholders();
 })();

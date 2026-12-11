@@ -9,5 +9,7 @@ services:
     restart: unless-stopped
     environment:
       RSVP_ENDPOINT: ${RSVP_ENDPOINT:-}
+      CONTACT_PHONE: ${CONTACT_PHONE:-}
+      CONTACT_TELEGRAM: ${CONTACT_TELEGRAM:-}
     ports:
       - "127.0.0.1:${SITE_PORT:-8080}:80"

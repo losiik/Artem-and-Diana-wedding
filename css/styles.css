@@ -366,9 +366,11 @@ a.sheet__foot-strong:hover { color: var(--ink); text-decoration: underline; text
 }
 
 /* Фото обложки вертикальное: на телефоне показываем почти целиком,
-   на широком экране — горизонтальный кадр по лицам и гирлянде */
+   на широком экране — горизонтальный кадр по лицам */
 .photo--hero { aspect-ratio: 4 / 5; }
 .photo--hero img { object-position: 50% 30%; }
+/* Финальное фото тоже вертикальное: в рамке 4:3 — лица и гирлянда */
+.photo--final img { object-position: 50% 40%; }
 .ratio-4x3 { aspect-ratio: 4 / 3; }
 .ratio-4x5 { aspect-ratio: 4 / 5; }
 
