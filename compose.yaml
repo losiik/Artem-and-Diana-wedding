@@ -1,0 +1,13 @@
+# Запуск: docker compose up -d --build
+# Настройки — в файле .env рядом (образец: .env.example).
+#
+# Контейнер отдаёт сайт по HTTP только на 127.0.0.1 сервера.
+# Домен и HTTPS — на nginx сервера, он проксирует сюда.
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    environment:
+      RSVP_ENDPOINT: ${RSVP_ENDPOINT:-}
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8080}:80"

@@ -1,0 +1,9 @@
+.git
+.idea
+.vscode
+.claude
+.env
+js/config.js
+docs
+google-apps-script
+README.md

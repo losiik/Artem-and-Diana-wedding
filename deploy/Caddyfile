@@ -1,0 +1,23 @@
+# Только раздача файлов сайта по HTTP внутри контейнера.
+# Домен и HTTPS — на nginx сервера, он проксирует сюда.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	# iPhone предлагает «Добавить в Календарь» только при типе text/calendar
+	@ics path *.ics
+	header @ics {
+		Content-Type "text/calendar; charset=utf-8"
+		defer
+	}
+
+	# Правки в html/css/js доходят до гостей сразу, без старого кеша
+	@fresh path / *.html *.css *.js
+	header @fresh Cache-Control "no-cache"
+}

@@ -14,6 +14,9 @@ images/         — фото
 
 google-apps-script/Code.gs — скрипт Google Таблицы, принимающий анкету (не для хостинга)
 docs/google-sheets.md      — инструкция по подключению таблицы
+
+Dockerfile, compose.yaml, deploy/ — запуск на сервере через Docker
+.env.example               — образец настроек для Docker (.env не в git)
 ```
 
 ## Запустить локально
@@ -95,9 +98,49 @@ Copy-Item js/config.example.js js/config.js
 
 Если поменяется время или адрес, исправьте и `CONFIG.event`, и `artem-i-diana.ics`.
 
-Хостинг должен отдавать `.ics` с типом `text/calendar`, иначе iPhone не предложит добавить событие. У nginx и большинства хостингов так по умолчанию. Локальный `python -m http.server` на Windows отдаёт `application/octet-stream`, это нормально только для локальной проверки.
+Хостинг должен отдавать `.ics` с типом `text/calendar`, иначе iPhone не предложит добавить событие. У Apache (обычный виртуальный хостинг) так по умолчанию. **У nginx — нет**: в его стандартном `mime.types` расширения `.ics` нет, поэтому в конфиг сайта нужно добавить:
+
+```nginx
+location = /artem-i-diana.ics {
+    types { }
+    default_type "text/calendar; charset=utf-8";
+}
+```
+
+Проверка после выкладки: `curl.exe -I https://ваш-домен/artem-i-diana.ics` должен показать `Content-Type: text/calendar`. Локальный `python -m http.server` на Windows отдаёт `application/octet-stream`, это нормально только для локальной проверки.
 
 ## Деплой
+
+### Через Docker + nginx на сервере
+
+```
+гость → nginx сервера (домен, HTTPS) → 127.0.0.1:8080 → контейнер с сайтом
+```
+
+- **Контейнер** раздаёт только файлы сайта по HTTP на `127.0.0.1` сервера (снаружи порт не виден). Внутри — [Caddy](https://caddyserver.com) как простой файловый сервер: отдаёт `.ics` как `text/calendar`, сжимает файлы, отключает кеш для html/css/js. В образ попадают только файлы сайта, без `README.md`, `docs/`, `google-apps-script/` и `.git`.
+- **nginx сервера** — домен и HTTPS: проксирует на `127.0.0.1:SITE_PORT`, сертификат через certbot. Настраивается на самом сервере, в репозитории его конфига нет.
+
+Настройки контейнера — в `.env` рядом с `compose.yaml` (в git не хранится, образец — `.env.example`):
+
+| Переменная | Что это |
+|---|---|
+| `RSVP_ENDPOINT` | адрес веб-приложения Google Apps Script (`…/exec`) |
+| `SITE_PORT` | порт на `127.0.0.1`, куда проксирует nginx; по умолчанию `8080`, должен совпадать с `proxy_pass` в nginx сервера |
+
+`js/config.js` в контейнере создаётся при запуске из `RSVP_ENDPOINT`, локальный файл не нужен. Если адрес не похож на `https://script.google.com/macros/s/…/exec`, контейнер не запустится и напишет об этом в лог.
+
+Запуск контейнера на сервере:
+
+```bash
+git clone https://github.com/losiik/Artem-and-Diana-wedding.git wedding
+cd wedding
+cp .env.example .env && nano .env
+docker compose up -d --build
+```
+
+Обновление после изменений в репозитории: `git pull && docker compose up -d --build`. После правки только `.env`: `docker compose up -d`.
+
+### Обычный хостинг
 
 Подойдёт любой статический хостинг: загрузить содержимое папки в корень домена, кроме `README.md`, `.gitignore`, `docs/` и `google-apps-script/`: они нужны только вам.
 
