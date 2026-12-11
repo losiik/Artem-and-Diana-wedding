@@ -7,11 +7,13 @@
   // НАСТРОЙКИ
   // =======================================================================
   const CONFIG = {
-    // Куда отправлять анкету. Пока пусто — работает мок: ответ никуда
-    // не уходит, только пишется в консоль и в localStorage этого браузера.
-    // Когда будет Google Таблица — вставить сюда URL веб-приложения
-    // Google Apps Script (…/exec).
+    // Адрес веб-приложения Google Apps Script, которое пишет ответы
+    // в Google Таблицу. Вид: https://script.google.com/macros/s/…/exec
+    // Как получить — docs/google-sheets.md.
+    // Пока пусто — работает мок: ответ никуда не уходит, только пишется
+    // в консоль и в localStorage этого браузера.
     rsvpEndpoint: "",
+    rsvpTimeoutMs: 20000,
 
     venueAddress: "Московская область, городской округ Щёлково, деревня Гребнево, 1",
 
@@ -204,12 +206,25 @@
       return;
     }
 
-    // Google Apps Script: тело как text/plain, чтобы не было CORS-preflight.
-    const res = await fetch(CONFIG.rsvpEndpoint, {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // Google Apps Script. Тело уходит как text/plain — это «простой» запрос
+    // без CORS-preflight. Google отвечает редиректом на googleusercontent.com,
+    // fetch проходит его сам; в ответе JSON {ok: true} от google-apps-script/Code.gs.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CONFIG.rsvpTimeoutMs);
+    try {
+      const res = await fetch(CONFIG.rsvpEndpoint, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const result = await res.json().catch(() => null);
+      if (!result || result.ok !== true) {
+        throw new Error(`Apps Script: ${(result && result.error) || "неожиданный ответ"}`);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   // =======================================================================
