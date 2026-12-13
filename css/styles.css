@@ -15,7 +15,6 @@
 
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --ad-serif: "Yeseva One", Georgia, serif;
   --ad-cond: "Oswald", "Arial Narrow", sans-serif;
 
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.55' intercept='-0.26'/%3E%3CfeFuncG type='linear' slope='1.55' intercept='-0.26'/%3E%3CfeFuncB type='linear' slope='1.55' intercept='-0.26'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -722,7 +721,7 @@ legend { padding: 0; }
 .addcal--center .addcal__links { justify-content: center; }
 
 /* ----------------------------------------------------------------------- */
-/* Дресс-код: объявление портного                                          */
+/* Дресс-код: палитра тканей и примеры образов                             */
 /* ----------------------------------------------------------------------- */
 
 .ad__frame {
@@ -750,11 +749,7 @@ legend { padding: 0; }
 
 .ad__body { padding: 1.5rem 1.25rem 1.25rem; }
 
-.ad__head {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  text-align: center;
-}
+.ad__head { text-align: center; }
 
 .ad__overline {
   display: flex;
@@ -778,42 +773,52 @@ legend { padding: 0; }
 }
 
 .ad__title {
-  font-family: var(--ad-serif);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  line-height: 0.92;
-  letter-spacing: 0.03em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 8vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink);
   mix-blend-mode: multiply;
 }
 
 .ad__lead {
-  max-width: 28rem;
-  margin: 0.75rem auto 0;
+  max-width: 34rem;
+  margin: 0.875rem auto 0;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 
-.plates {
+/* Ряды объявления: полоса тканей с подписями цветов, потом примеры образов */
+.dress__row {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Цвета на снимках важны, поэтому печать здесь мягче, без наложения на бумагу */
+.photo--true img {
+  mix-blend-mode: normal;
+  filter: saturate(0.92) contrast(0.97) sepia(0.04);
+}
+
+/* Снимок 16:9 обрезается только сверху и снизу, все четыре ткани видны целиком */
+.fabrics { aspect-ratio: 2 / 1; }
+
+.shades {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
-  padding: 1.5rem 0;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
-.plate {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.plate__lot {
-  margin-bottom: 0.375rem;
+.shade__lot {
+  display: block;
+  margin-bottom: 0.125rem;
   font-family: var(--ad-cond);
   font-size: 0.625rem;
   text-transform: uppercase;
@@ -821,93 +826,49 @@ legend { padding: 0; }
   color: var(--ink-muted);
 }
 
-.plate__name {
-  margin-top: 0.75rem;
+.shade__name {
   font-family: var(--ad-cond);
   font-weight: 500;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.3;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   color: var(--ink);
 }
 
-.plate__dash {
-  width: 1.25rem;
-  margin: 0.375rem 0;
-  border-top: 1px solid rgba(54, 55, 58, 0.3);
-}
-
-.plate__note {
+.shade__note {
+  margin-top: 0.125rem;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
 }
 
-/* Крупный план ткани: ч/б снимок, окрашенный в цвет палитры.
-   Пока снимок грузится или если он не загрузился — видна штриховка цвета. */
-.suit {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-color: rgba(54, 55, 58, 0.34);
-  background-color: var(--swatch);
-  background-image: repeating-linear-gradient(
-    -22deg,
-    rgba(255, 255, 255, 0.09) 0 2px,
-    transparent 2px 10px
-  );
-  mix-blend-mode: multiply;
+/* Образы: на телефоне пара во всю ширину, под ней два снимка рядом;
+   на широком экране три в ряд, колонки пропорциональны ширине снимков */
+.looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.suit::after { display: none; }
-
-.suit img {
-  mix-blend-mode: normal;
-  transform: scale(var(--zoom, 1.12));
-  filter: grayscale(1) contrast(var(--contrast, 1.06)) brightness(var(--brightness, 1.04));
-}
-
-.suit__tint,
-.suit__wash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.suit__tint { background-color: var(--tint); opacity: var(--tint-o, 0.96); mix-blend-mode: color; }
-.suit__wash { background-color: var(--wash); opacity: var(--wash-o, 0.38); mix-blend-mode: soft-light; }
-
-.ad__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--ad-cond);
-  font-size: 0.59375rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--ink-muted);
-}
+.look--pair { grid-column: 1 / -1; aspect-ratio: 486 / 380; }
+.look--him { aspect-ratio: 299 / 380; }
+.look--her { aspect-ratio: 301 / 380; }
 
 @media (min-width: 640px) {
   .ad__ribbon { padding: 0.5rem 1.75rem; font-size: 0.65625rem; }
   .ad__ribbon-mid { display: inline; }
-  .ad__body { padding: 1.5rem 2rem 1.25rem; }
+  .ad__body { padding: 1.75rem 2rem 2rem; }
   .ad__overline::before,
   .ad__overline::after { width: 4rem; }
-  .ad__lead { font-size: 0.90625rem; }
-  .plate__name { font-size: 0.875rem; }
-}
-
-@media (min-width: 768px) {
-  .plates { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 -0.875rem; }
-  .plate { padding: 0 0.875rem; }
-  .plate + .plate { border-left: 1px solid rgba(54, 55, 58, 0.2); }
+  .ad__lead { font-size: 1.125rem; }
+  .dress__row { margin-top: 1.5rem; padding-top: 1.5rem; }
+  .fabrics { aspect-ratio: 4 / 1; }
+  .shades { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+  .looks { grid-template-columns: 486fr 299fr 301fr; gap: 1rem; }
+  .look--pair { grid-column: auto; }
 }
 
 /* ----------------------------------------------------------------------- */

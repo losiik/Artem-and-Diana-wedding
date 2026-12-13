@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -267,7 +267,7 @@
     <div class="fold" aria-hidden="true"><div class="fold__crease"></div><div class="fold__rule"></div></div>
 
     <!-- ===================================================================
-         ДРЕСС-КОД: ОБЪЯВЛЕНИЕ ПОРТНОГО
+         ДРЕСС-КОД: ПАЛИТРА ТКАНЕЙ И ПРИМЕРЫ ОБРАЗОВ
          =================================================================== -->
     <section class="section" id="dresscode" aria-labelledby="dresscode-title">
       <div class="ad__frame">
@@ -287,57 +287,53 @@
               </p>
             </header>
 
-            <!-- Снимки ткани со стоков Pexels, окрашиваются в цвет через --tint и --wash -->
-            <ul class="plates" aria-label="Цвета дресс-кода">
-              <li class="plate">
-                <span class="plate__lot">№ I</span>
-                <div class="photo suit" style="--swatch: #7D947E; --tint: #6B8E6E; --wash: #7D947E; --wash-o: 0.35; --zoom: 1.12; --contrast: 1.08; --brightness: 1.03">
-                  <img src="https://images.pexels.com/photos/30934223/pexels-photo-30934223.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy" />
-                  <span class="suit__tint" aria-hidden="true"></span>
-                  <span class="suit__wash" aria-hidden="true"></span>
-                </div>
-                <p class="plate__name">Шалфейный зелёный</p>
-                <span class="plate__dash" aria-hidden="true"></span>
-                <p class="plate__note">Приглушённый матовый тон</p>
-              </li>
-              <li class="plate">
-                <span class="plate__lot">№ II</span>
-                <div class="photo suit" style="--swatch: #9EB9CC; --tint: #7EA8C8; --wash: #B4D1E4; --wash-o: 0.42; --zoom: 1.14; --contrast: 1.04; --brightness: 1.1">
-                  <img src="https://images.pexels.com/photos/30875756/pexels-photo-30875756.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy" />
-                  <span class="suit__tint" aria-hidden="true"></span>
-                  <span class="suit__wash" aria-hidden="true"></span>
-                </div>
-                <p class="plate__name">Ледяной голубой</p>
-                <span class="plate__dash" aria-hidden="true"></span>
-                <p class="plate__note">Холодный светлый оттенок</p>
-              </li>
-              <li class="plate">
-                <span class="plate__lot">№ III</span>
-                <div class="photo suit" style="--swatch: #24354B; --tint: #1D3B66; --wash: #162B47; --wash-o: 0.44; --zoom: 1.15; --contrast: 1.14; --brightness: 0.94">
-                  <img src="https://images.pexels.com/photos/1342609/pexels-photo-1342609.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy" />
-                  <span class="suit__tint" aria-hidden="true"></span>
-                  <span class="suit__wash" aria-hidden="true"></span>
-                </div>
-                <p class="plate__name">Тёмно-синий</p>
-                <span class="plate__dash" aria-hidden="true"></span>
-                <p class="plate__note">Глубокий вечерний цвет</p>
-              </li>
-              <li class="plate">
-                <span class="plate__lot">№ IV</span>
-                <div class="photo suit" style="--swatch: #C3C7CC; --tint: #AEB8C4; --tint-o: 0.65; --wash: #D8DCE2; --wash-o: 0.36; --zoom: 1.12; --contrast: 1.02; --brightness: 1.12">
-                  <img src="https://images.pexels.com/photos/6764921/pexels-photo-6764921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy" />
-                  <span class="suit__tint" aria-hidden="true"></span>
-                  <span class="suit__wash" aria-hidden="true"></span>
-                </div>
-                <p class="plate__name">Серебристый</p>
-                <span class="plate__dash" aria-hidden="true"></span>
-                <p class="plate__note">Светло-серый и&nbsp;мягкий блеск</p>
-              </li>
-            </ul>
+            <div class="dress__row">
+              <!-- Ткани идут слева направо в том же порядке, что и подписи под ними -->
+              <div class="photo photo--true fabrics">
+                <img
+                  src="images/dresscode-fabrics.webp"
+                  alt="Ткани палитры: серебристый атлас, шалфейная, голубая и тёмно-синяя шерсть"
+                  width="1400"
+                  height="788"
+                  loading="lazy"
+                />
+              </div>
 
-            <div class="ad__foot">
-              <span>Оттенки подходят для любых вечерних образов</span>
-              <span>Усадьба Гребнево · Февраль</span>
+              <ul class="shades" aria-label="Цвета дресс-кода">
+                <li class="shade">
+                  <span class="shade__lot">№ I</span>
+                  <p class="shade__name">Серебристый</p>
+                  <p class="shade__note">Светло-серый и&nbsp;мягкий блеск</p>
+                </li>
+                <li class="shade">
+                  <span class="shade__lot">№ II</span>
+                  <p class="shade__name">Шалфейный зелёный</p>
+                  <p class="shade__note">Приглушённый матовый тон</p>
+                </li>
+                <li class="shade">
+                  <span class="shade__lot">№ III</span>
+                  <p class="shade__name">Ледяной голубой</p>
+                  <p class="shade__note">Холодный светлый оттенок</p>
+                </li>
+                <li class="shade">
+                  <span class="shade__lot">№ IV</span>
+                  <p class="shade__name">Тёмно-синий</p>
+                  <p class="shade__note">Глубокий вечерний цвет</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Примеры образов: ширина колонок = ширина снимков, поэтому высота у них одинаковая -->
+            <div class="dress__row looks">
+              <div class="photo photo--true look look--pair">
+                <img src="images/dresscode-pair.webp" alt="Пример для пары: тёмно-синий костюм и платье шалфейного цвета" width="486" height="380" loading="lazy" />
+              </div>
+              <div class="photo photo--true look look--him">
+                <img src="images/dresscode-him.webp" alt="Пример для него: костюм ледяного голубого цвета" width="299" height="380" loading="lazy" />
+              </div>
+              <div class="photo photo--true look look--her">
+                <img src="images/dresscode-her.webp" alt="Пример для неё: тёмно-синее платье" width="301" height="380" loading="lazy" />
+              </div>
             </div>
           </div>
         </div>
