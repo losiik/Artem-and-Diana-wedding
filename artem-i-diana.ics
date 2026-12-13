@@ -5,9 +5,10 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wedding-20270208-artem-diana@invitation
-DTSTAMP:20261211T000000Z
-DTSTART:20270208T103000Z
-DTEND:20270208T200000Z
+DTSTAMP:20261213T000000Z
+SEQUENCE:1
+DTSTART:20270208T110000Z
+DTEND:20270208T190000Z
 SUMMARY:Свадьба Артёма и Дианы
 LOCATION:Усадьба Гребнево\, Московская облас
  ть\, городской округ Щёлково\, деревня Гр
@@ -17,8 +18,8 @@ X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="Московская об
  ласть, городской округ Щёлково, деревня 
  Гребнево, 1";X-APPLE-RADIUS=150;X-TITLE="Усадьба Гребн
  ево":geo:55.949299,38.087618
-DESCRIPTION:Сбор гостей — 13:30\nЦеремония — 15:00\n
- Банкет — 15:30\nЗавершение вечера — 23:00\n\nД
+DESCRIPTION:Сбор гостей — 14:00\nЦеремония — 15:00\n
+ Банкет — 15:30\nЗавершение вечера — 22:00\n\nД
  ресс-код: шалфейный зелёный\, ледяной гол
  убой\, тёмно-синий\, серебристый.
 STATUS:CONFIRMED
