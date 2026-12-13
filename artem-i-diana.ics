@@ -8,7 +8,7 @@ UID:wedding-20270208-artem-diana@invitation
 DTSTAMP:20261211T000000Z
 DTSTART:20270208T103000Z
 DTEND:20270208T200000Z
-SUMMARY:Свадьба Артема и Дианы
+SUMMARY:Свадьба Артёма и Дианы
 LOCATION:Усадьба Гребнево\, Московская облас
  ть\, городской округ Щёлково\, деревня Гр
  ебнево\, 1
@@ -25,7 +25,7 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Завтра свадьба Артема и Дианы
+DESCRIPTION:Завтра свадьба Артёма и Дианы
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
