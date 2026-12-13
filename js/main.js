@@ -437,6 +437,31 @@
   }
 
   // =======================================================================
+  // Печать с обратной стороны листа: плитка размножается на всю высоту
+  // страницы (высота меняется, например, когда раскрывается анкета)
+  // =======================================================================
+  function initBleedThrough() {
+    const stack = $("#bleed-stack");
+    const tile = stack && stack.firstElementChild;
+    if (!tile) return;
+
+    const sync = () => {
+      const needed = Math.ceil(document.documentElement.scrollHeight / (tile.offsetHeight || 1600));
+      while (stack.children.length < Math.min(needed, 40)) {
+        stack.append(tile.cloneNode(true));
+      }
+    };
+
+    sync();
+    window.addEventListener("load", sync);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(sync).observe($(".broadsheet") || document.body);
+    } else {
+      window.addEventListener("resize", sync);
+    }
+  }
+
+  // =======================================================================
   // Напоминание для разработки: какие данные ещё не заполнены
   // =======================================================================
   function reportPlaceholders() {
@@ -454,5 +479,6 @@
   initCalendar();
   initRsvp(invitee);
   initContacts();
+  initBleedThrough();
   reportPlaceholders();
 })();

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 
   <style>
-    .gen { display: flex; flex-direction: column; gap: 1.75rem; padding-top: 1.75rem; }
+    .gen { display: flex; flex-direction: column; gap: 1.75rem; }
     .gen textarea.input { min-height: 9rem; resize: vertical; line-height: 1.6; }
     .gen__hint { font-size: 0.8125rem; line-height: 1.6; color: var(--ink-soft); }
     .gen__hint code { font-size: 0.75rem; background: rgba(54, 55, 58, 0.07); padding: 0.05rem 0.3rem; }
@@ -42,26 +42,26 @@
 </head>
 
 <body>
-  <main class="desk">
-    <article class="sheet">
-      <div class="fold" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
+  <main class="broadsheet broadsheet--narrow">
       <div class="runhead">
         <span>Служебная полоса</span>
-        <span class="runhead__mid runhead__mid--wide">Для редакции</span>
+        <span class="runhead__mid">Для редакции</span>
         <span>08.02.2027</span>
       </div>
 
-      <section class="section section--last">
-        <div class="section__head">
+      <section>
+        <header class="page-head">
           <div>
-            <p class="kicker">Персональные</p>
+            <p class="label">Персональные</p>
             <h1 class="display display--lg">Ссылки</h1>
           </div>
-          <p class="section__note">Обращение из&nbsp;ссылки появится на&nbsp;второй полосе вместо «Дорогие друзья!».</p>
-        </div>
+          <p class="page-head__note">Обращение из&nbsp;ссылки появится в&nbsp;главной статье вместо «Дорогие друзья!».</p>
+        </header>
 
         <div class="gen coupon">
+          <span class="coupon__tab" aria-hidden="true">✂ Для рассылки</span>
           <div class="field">
             <label for="base" class="label">Адрес сайта</label>
             <input id="base" class="input" type="url" spellcheck="false" />
@@ -85,11 +85,10 @@
         </div>
       </section>
 
-      <footer class="sheet__foot">
+      <footer class="colofoot">
         <span>Служебная полоса</span>
-        <a class="sheet__foot-strong" href="./">К приглашению</a>
+        <a class="colofoot__strong" href="./">К приглашению</a>
       </footer>
-    </article>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
