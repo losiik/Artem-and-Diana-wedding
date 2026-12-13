@@ -846,16 +846,19 @@ legend { padding: 0; }
 }
 
 /* Образы: на телефоне пара во всю ширину, под ней два снимка рядом;
-   на широком экране три в ряд, колонки пропорциональны ширине снимков */
+   на широком экране три одинаковых вертикальных кадра в ряд */
 .looks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.look--pair { grid-column: 1 / -1; aspect-ratio: 486 / 380; }
-.look--him { aspect-ratio: 299 / 380; }
-.look--her { aspect-ratio: 301 / 380; }
+.look { aspect-ratio: 3 / 5; }
+/* На телефоне пара шире, поэтому кадр ниже: видно от голов до колен */
+.look--pair { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.look--pair img { object-position: 50% 22%; }
+/* Мужской снимок снят по пояс, голова у самого верха */
+.look--him img { object-position: 50% 0; }
 
 @media (min-width: 640px) {
   .ad__ribbon { padding: 0.5rem 1.75rem; font-size: 0.65625rem; }
@@ -867,8 +870,9 @@ legend { padding: 0; }
   .dress__row { margin-top: 1.5rem; padding-top: 1.5rem; }
   .fabrics { aspect-ratio: 4 / 1; }
   .shades { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
-  .looks { grid-template-columns: 486fr 299fr 301fr; gap: 1rem; }
-  .look--pair { grid-column: auto; }
+  .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .look--pair { grid-column: auto; aspect-ratio: 3 / 5; }
+  .look--pair img { object-position: 50% 50%; }
 }
 
 /* ----------------------------------------------------------------------- */
